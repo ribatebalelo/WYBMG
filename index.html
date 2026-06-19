@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hunadi 💌</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F3;
+    --blush:#FFE1EC;
+    --rose:#FF6B9D;
+    --plum:#3D1635;
+    --gold:#D4A574;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--plum);
+    background: radial-gradient(circle at 20% 20%, var(--blush) 0%, var(--cream) 55%, var(--cream) 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .display{ font-family:'Playfair Display', serif; }
+  .script{ font-family:'Caveat', cursive; }
+
+  .card{
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 30px 60px -20px rgba(61,22,53,0.25);
+  }
+
+  .heart-pulse{
+    animation: pulse 1.8s ease-in-out infinite;
+    transform-origin:center;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.12); }
+  }
+
+  .float-heart{
+    position:absolute;
+    opacity:0.35;
+    animation-name: floatUp;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) rotate(0deg); opacity:0.15; }
+    50%{ opacity:0.4; }
+    100%{ transform: translateY(-90vh) rotate(15deg); opacity:0; }
+  }
+
+  #noBtn{
+    will-change: left, top, transform;
+  }
+
+  .yes-btn-grow{
+    transition: transform 0.25s ease;
+  }
+
+  .confetti-heart{
+    position:fixed;
+    top:100%;
+    font-size:1.4rem;
+    pointer-events:none;
+    animation-name: confettiRise;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+    z-index:50;
+  }
+  @keyframes confettiRise{
+    0%{ transform: translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform: translateY(-110vh) rotate(var(--rot, 180deg)); opacity:0; }
+  }
+
+  .screen{ transition: opacity 0.35s ease; }
+  .hidden-screen{ display:none; }
+
+  input[type="datetime-local"]{
+    color-scheme: light;
+  }
+</style>
+</head>
+<body class="relative">
+
+  <!-- ambient floating hearts -->
+  <div class="float-heart" style="left:8%; bottom:0; font-size:1.6rem; animation-duration:11s; animation-delay:0s;">💗</div>
+  <div class="float-heart" style="left:22%; bottom:0; font-size:1.1rem; animation-duration:14s; animation-delay:2s;">💗</div>
+  <div class="float-heart" style="left:78%; bottom:0; font-size:1.8rem; animation-duration:13s; animation-delay:1s;">💗</div>
+  <div class="float-heart" style="left:88%; bottom:0; font-size:1.2rem; animation-duration:16s; animation-delay:4s;">💗</div>
+  <div class="float-heart" style="left:50%; bottom:0; font-size:1rem; animation-duration:12s; animation-delay:3s;">💗</div>
+  <div class="float-heart" style="left:65%; bottom:0; font-size:1.4rem; animation-duration:15s; animation-delay:5s;">💗</div>
+
+  <main class="relative z-10 min-h-screen flex items-center justify-center px-5 py-12">
+    <div class="card w-full max-w-md rounded-3xl px-7 py-10 sm:px-10 sm:py-12 text-center relative">
+
+      <!-- SCREEN 1: the ask -->
+      <section id="screen-ask" class="screen">
+        <svg class="heart-pulse mx-auto mb-4" width="44" height="40" viewBox="0 0 44 40" fill="none">
+          <path d="M22 39C22 39 2 26.5 2 13.5C2 6.6 7.4 2 13.5 2C17.6 2 20.6 4.2 22 7.2C23.4 4.2 26.4 2 30.5 2C36.6 2 42 6.6 42 13.5C42 26.5 22 39 22 39Z" fill="var(--rose)"/>
+        </svg>
+        <p class="script text-2xl text-[var(--rose)] mb-1">Hey Hunadi,</p>
+        <h1 class="display text-3xl sm:text-4xl font-semibold leading-tight mb-3">Will You Be My Girl Like fr fr??</h1>
+        <p class="text-sm text-[var(--plum)]/70 mb-9">Take your time. Well&hellip; take your time choosing <span class="font-medium">yes</span>.</p>
+
+        <div class="relative flex items-center justify-center gap-5 h-16">
+          <button id="yesBtn" class="yes-btn-grow bg-[var(--rose)] text-white font-medium px-7 py-3 rounded-full shadow-lg shadow-rose-200 hover:brightness-105 active:scale-95">
+            Yes 💕
+          </button>
+          <button id="noBtn" class="bg-white border border-[var(--plum)]/15 text-[var(--plum)] font-medium px-7 py-3 rounded-full">
+            No
+          </button>
+        </div>
+
+        <p id="teaseMsg" class="script text-xl text-[var(--gold)] mt-6 h-7"></p>
+      </section>
+
+      <!-- SCREEN 2: pick date/time -->
+      <section id="screen-date" class="screen hidden-screen">
+        <p class="script text-2xl text-[var(--rose)] mb-1">She said yes!! 🎉</p>
+        <h2 class="display text-2xl sm:text-3xl font-semibold mb-3">So&hellip; when are you free?</h2>
+        <p class="text-sm text-[var(--plum)]/70 mb-7">Pick a date and time that works for you.</p>
+
+        <div class="flex flex-col gap-4 items-center">
+          <input id="dateTimeInput" type="datetime-local"
+            class="w-full max-w-xs rounded-xl border border-[var(--plum)]/20 px-4 py-3 text-[var(--plum)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--rose)]" />
+          <p id="dateError" class="text-xs text-[var(--rose)] hidden">Pick a date and time first, silly.</p>
+          <button id="confirmDateBtn" class="bg-[var(--rose)] text-white font-medium px-7 py-3 rounded-full shadow-lg shadow-rose-200 hover:brightness-105 active:scale-95">
+            Lock it in
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: confirmation -->
+      <section id="screen-confirm" class="screen hidden-screen">
+        <svg class="heart-pulse mx-auto mb-4" width="44" height="40" viewBox="0 0 44 40" fill="none">
+          <path d="M22 39C22 39 2 26.5 2 13.5C2 6.6 7.4 2 13.5 2C17.6 2 20.6 4.2 22 7.2C23.4 4.2 26.4 2 30.5 2C36.6 2 42 6.6 42 13.5C42 26.5 22 39 22 39Z" fill="var(--rose)"/>
+        </svg>
+        <h2 class="display text-3xl sm:text-4xl font-semibold mb-3">I guess it's a date! 💕</h2>
+        <p class="text-sm text-[var(--plum)]/70 mb-1">Marked on the calendar:</p>
+        <p id="chosenDateDisplay" class="script text-2xl text-[var(--rose)] mb-2"></p>
+        <p class="text-sm text-[var(--plum)]/60">Can't wait, Hunadi.</p>
+      </section>
+
+    </div>
+  </main>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const teaseMsg = document.getElementById('teaseMsg');
+  const teaseLines = [
+    "nope 😏",
+    "try again",
+    "not today",
+    "catch me if you can",
+    "so close",
+    "almost had it",
+    "keep trying",
+    "she's quick"
+  ];
+  let dodgeCount = 0;
+
+  function moveNoButton(){
+    const rect = noBtn.getBoundingClientRect();
+    const pad = 16;
+    const maxX = window.innerWidth - rect.width - pad;
+    const maxY = window.innerHeight - rect.height - pad;
+    const newX = Math.max(pad, Math.random() * maxX);
+    const newY = Math.max(pad, Math.random() * maxY);
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+  }
+
+  function activateDodge(){
+    dodgeCount++;
+
+    if (noBtn.dataset.activated !== 'true'){
+      const rect = noBtn.getBoundingClientRect();
+      noBtn.style.position = 'fixed';
+      noBtn.style.margin = '0';
+      noBtn.style.left = rect.left + 'px';
+      noBtn.style.top = rect.top + 'px';
+      noBtn.style.transition = 'left 0.35s cubic-bezier(.34,1.56,.64,1), top 0.35s cubic-bezier(.34,1.56,.64,1)';
+      noBtn.dataset.activated = 'true';
+      requestAnimationFrame(() => requestAnimationFrame(moveNoButton));
+    } else {
+      moveNoButton();
+    }
+
+    teaseMsg.textContent = teaseLines[Math.min(dodgeCount - 1, teaseLines.length - 1)] + (dodgeCount > teaseLines.length ? ' ' + '💨'.repeat(1) : '');
+
+    const scale = Math.min(1 + dodgeCount * 0.035, 1.5);
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+
+  noBtn.addEventListener('mouseenter', activateDodge);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); activateDodge(); });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); activateDodge(); }, { passive:false });
+  window.addEventListener('resize', () => {
+    if (noBtn.dataset.activated === 'true') moveNoButton();
+  });
+
+  // Screen switching
+  const screenAsk = document.getElementById('screen-ask');
+  const screenDate = document.getElementById('screen-date');
+  const screenConfirm = document.getElementById('screen-confirm');
+
+  yesBtn.addEventListener('click', () => {
+    screenAsk.classList.add('hidden-screen');
+    screenDate.classList.remove('hidden-screen');
+  });
+
+  const dateTimeInput = document.getElementById('dateTimeInput');
+  const dateError = document.getElementById('dateError');
+  const chosenDateDisplay = document.getElementById('chosenDateDisplay');
+
+  document.getElementById('confirmDateBtn').addEventListener('click', () => {
+    if (!dateTimeInput.value){
+      dateError.classList.remove('hidden');
+      return;
+    }
+    dateError.classList.add('hidden');
+
+    const chosen = new Date(dateTimeInput.value);
+    const formatted = chosen.toLocaleString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit'
+    });
+    chosenDateDisplay.textContent = formatted;
+
+    screenDate.classList.add('hidden-screen');
+    screenConfirm.classList.remove('hidden-screen');
+
+    spawnConfettiHearts();
+  });
+
+  function spawnConfettiHearts(){
+    const hearts = ['💕','💗','💖','💘'];
+    for (let i = 0; i < 22; i++){
+      const el = document.createElement('span');
+      el.className = 'confetti-heart';
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+      el.style.animationDuration = (2.5 + Math.random() * 1.8) + 's';
+      el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }
+  }
+</script>
+</body>
+</html>
